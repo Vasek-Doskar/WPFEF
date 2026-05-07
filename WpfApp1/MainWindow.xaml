@@ -7,6 +7,17 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <TextBlock Width="200" Background="LightGray" Height="400" x:Name="Vystup"></TextBlock>
+        <TextBlock Width="200" Background="LightGray" Height="400" x:Name="Vystup" Margin="25,17,575,17"></TextBlock>
+        <Label Content="Name:" HorizontalAlignment="Left" Margin="253,17,0,0" VerticalAlignment="Top"/>
+        <Label Content="Surname:" HorizontalAlignment="Left" Margin="253,48,0,0" VerticalAlignment="Top"/>
+        <Label Content="Age:" HorizontalAlignment="Left" Margin="253,79,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="ForName" HorizontalAlignment="Center" Margin="0,25,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="ForSurname" HorizontalAlignment="Center" Margin="0,52,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="ForAge" HorizontalAlignment="Center" Margin="0,79,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Label Content="Street:" HorizontalAlignment="Left" Margin="251,144,0,0" VerticalAlignment="Top"/>
+        <Label Content="Number:" HorizontalAlignment="Left" Margin="251,171,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="ForStreet" HorizontalAlignment="Center" Margin="0,148,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="ForNumber" HorizontalAlignment="Center" Margin="0,175,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Button Content="Vytvořit záznam" HorizontalAlignment="Left" Margin="253,0,0,0" VerticalAlignment="Center" Width="207" Click="Button_Click"/>
     </Grid>
 </Window>
