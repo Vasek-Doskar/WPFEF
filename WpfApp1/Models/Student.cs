@@ -19,10 +19,9 @@ namespace WpfApp1
         // navigation property
         public Address? Address { get; set; }
 
-
         public override string ToString()
         {
-            return $"{Name} {Surname}";
+            return $"{Name} {Surname} ({Address?.Street}, {Address?.Number})";
         }
     }
 }

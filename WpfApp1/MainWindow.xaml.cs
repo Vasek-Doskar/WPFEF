@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,24 +19,20 @@ namespace WpfApp1
     /// </summary>
     public partial class MainWindow : Window
     {
+        private readonly MyContext context;
         public MainWindow()
         {
+            context = new();
             InitializeComponent();
-            using (var context = new MyContext())
-            {
-                WriteDbContent(context);
-            }
+
+            LoadDBContent(context);
+
         }
 
-        private void WriteDbContent(MyContext context)
+        private void LoadDBContent(MyContext context)
         {
-            Vystup.Text = string.Empty;
-            var studenti = context.Students.Include(x => x.Address).ToList();
-            foreach (var student in studenti)
-            {
-                Vystup.Text += student.ToString() + "\n";
-                Vystup.Text += student.Address.Street + "\n\n";
-            }
+            Records.ItemsSource = null;
+            Records.ItemsSource = context.Students.Include(s => s.Address).ToList();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -58,18 +55,15 @@ namespace WpfApp1
                 }
             };
 
-            using (var context = new MyContext())
-            {
-                context.Students.Add(student);
-                int success = context.SaveChanges();
-                if (success > 0)
-                {
-                    MessageBox.Show("Uloženo!");
-                    WriteDbContent(context);
-                    ClearInputs();
-                }
-            }
 
+            context.Students.Add(student);
+            int success = context.SaveChanges();
+            if (success > 0)
+            {
+                MessageBox.Show("Uloženo!");
+                LoadDBContent(context);
+                ClearInputs();
+            }
 
         }
 
@@ -81,7 +75,16 @@ namespace WpfApp1
             ForStreet.Text =
             ForNumber.Text =
             string.Empty;
+        }
 
+        private void Odstranit_Click(object sender, RoutedEventArgs e)
+        {
+            if (Records.SelectedItem is Student selected)
+            {
+                context.Students.Remove(selected);
+                context.SaveChanges();
+                LoadDBContent(context);
+            }
         }
     }
 }

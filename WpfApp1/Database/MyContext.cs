@@ -26,6 +26,13 @@ namespace WpfApp1.Database
                 new Student { Id = 2, Name = "Vašek", Surname = "Doškář", Age = 15, AddressId = 2 }
                 );
 
+            modelBuilder.Entity<Student>()
+                .HasOne(s => s.Address)
+                .WithOne()
+                .HasForeignKey<Student>(s => s.AddressId)
+                .OnDelete(DeleteBehavior.Cascade);
+              
+
             modelBuilder.Entity<Address>().HasData(
                 new Address { Id =2, Street= "FerkoStraßße", Number=67},
                 new Address { Id =1, Street= "Falešná", Number=123}

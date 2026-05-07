@@ -7,7 +7,16 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <TextBlock Width="200" Background="LightGray" Height="400" x:Name="Vystup" Margin="25,17,575,17"></TextBlock>
+        <ListBox x:Name="Records" Width="200" Height="400" Margin="27,17,573,17" Background="LightGray">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Odstranit" Click="Odstranit_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>
+
+
+
         <Label Content="Name:" HorizontalAlignment="Left" Margin="253,17,0,0" VerticalAlignment="Top"/>
         <Label Content="Surname:" HorizontalAlignment="Left" Margin="253,48,0,0" VerticalAlignment="Top"/>
         <Label Content="Age:" HorizontalAlignment="Left" Margin="253,79,0,0" VerticalAlignment="Top"/>
